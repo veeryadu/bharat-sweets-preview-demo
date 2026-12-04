@@ -1,1 +1,808 @@
 
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#260b13">
+  <title>Bharat Sweets | Nabha, Punjab</title>
+  <meta name="description" content="Explore the Bharat Sweets sample menu in Nabha and send an enquiry on WhatsApp.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --wine: #310d19;
+      --wine-light: #572032;
+      --cream: #f8f3e9;
+      --paper: #fffdf8;
+      --gold: #c69a53;
+      --ink: #211a18;
+      --muted: #786f68;
+      --line: #e5dccc;
+      --green: #167044;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: var(--sans);
+    }
+    body.menu-open { overflow: hidden; }
+    a { color: inherit; }
+    button, input, textarea, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { cursor: pointer; }
+    img { display: block; width: 100%; object-fit: cover; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .eyebrow, .kicker {
+      color: var(--gold);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+    .announcement {
+      padding: 9px 20px;
+      color: #f8ebd4;
+      background: var(--wine);
+      text-align: center;
+      font-size: .76rem;
+      letter-spacing: .08em;
+    }
+    header {
+      position: sticky;
+      z-index: 10;
+      top: 0;
+      background: rgba(255,253,248,.96);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(12px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--wine);
+      text-decoration: none;
+    }
+    .brand-mark {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      border-radius: 50%;
+      font-family: var(--serif);
+      font-size: 1.45rem;
+    }
+    .brand-name { display: grid; gap: 2px; }
+    .brand-name strong { font-family: var(--serif); font-size: 1.18rem; }
+    .brand-name small { font-size: .58rem; letter-spacing: .15em; }
+    .nav-links { display: flex; align-items: center; gap: 25px; }
+    .nav-links a {
+      color: #524843;
+      text-decoration: none;
+      font-size: .83rem;
+    }
+    .nav-links a:hover { color: var(--gold); }
+    .button {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 19px;
+      color: white;
+      background: var(--wine);
+      border: 1px solid var(--wine);
+      border-radius: 3px;
+      text-decoration: none;
+      font-size: .82rem;
+      font-weight: 700;
+      transition: transform .2s, background .2s;
+    }
+    .button:hover { background: var(--wine-light); transform: translateY(-2px); }
+    .button.gold { color: var(--wine); background: var(--gold); border-color: var(--gold); }
+    .button.outline { color: var(--wine); background: transparent; border-color: var(--wine); }
+    .button.outline:hover { color: white; background: var(--wine); }
+    .cart-button { position: relative; padding-right: 38px; }
+    .cart-count {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      min-width: 18px;
+      height: 18px;
+      display: grid;
+      place-items: center;
+      color: var(--wine);
+      background: var(--gold);
+      border-radius: 50%;
+      font-size: .65rem;
+    }
+    .menu-toggle {
+      display: none;
+      width: 44px;
+      height: 42px;
+      color: var(--wine);
+      background: transparent;
+      border: 1px solid var(--line);
+      font-size: 1.4rem;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 610px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      overflow: hidden;
+      color: white;
+      background: var(--wine);
+    }
+    .hero-copy { padding: 75px max(30px, calc((100vw - 1160px) / 2)); padding-right: 45px; }
+    .hero h1 {
+      max-width: 620px;
+      margin: 22px 0;
+      font: 500 clamp(2.7rem, 5vw, 5rem)/1.08 var(--serif);
+    }
+    .hero h1 em { color: #e3bd7c; font-weight: 400; }
+    .hero-copy > p { max-width: 490px; color: #e2d4d0; line-height: 1.8; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .hero-art { height: 100%; min-height: 610px; position: relative; }
+    .hero-art img { height: 100%; position: absolute; inset: 0; }
+    .hero-art::after {
+      position: absolute;
+      inset: 0;
+      content: "";
+      background: linear-gradient(90deg, rgba(49,13,25,.35), transparent 45%), linear-gradient(0deg, rgba(49,13,25,.45), transparent 35%);
+    }
+    .hero-caption {
+      position: absolute;
+      z-index: 1;
+      right: 30px;
+      bottom: 26px;
+      color: white;
+      font-size: .68rem;
+      letter-spacing: .16em;
+    }
+    .hero-seal {
+      position: absolute;
+      z-index: 2;
+      top: 15%;
+      left: -42px;
+      width: 112px;
+      height: 112px;
+      display: grid;
+      place-items: center;
+      color: var(--wine);
+      background: #e5c68e;
+      border: 7px solid rgba(255,255,255,.25);
+      border-radius: 50%;
+      text-align: center;
+      font: 700 .68rem/1.4 var(--sans);
+      letter-spacing: .1em;
+    }
+    section { scroll-margin-top: 95px; }
+    .section { padding-block: 92px; }
+    .section-head { margin-bottom: 36px; }
+    h2 {
+      margin: 13px 0;
+      color: var(--wine);
+      font: 500 clamp(2rem, 4vw, 3.3rem)/1.14 var(--serif);
+    }
+    h2 em { color: var(--gold); font-weight: 400; }
+    .section-head p, .muted { max-width: 620px; color: var(--muted); line-height: 1.75; }
+    .story {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+    .story p { color: var(--muted); line-height: 1.9; }
+    .story .lead { color: var(--ink); font: 1.25rem/1.6 var(--serif); }
+    .photo-band {
+      min-height: 380px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      background: var(--cream);
+    }
+    .photo-band img { height: 100%; min-height: 380px; }
+    .photo-copy { align-self: center; padding: 55px clamp(25px, 7vw, 100px); }
+    .photo-copy p { color: var(--muted); line-height: 1.8; }
+    .toolbar {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) auto auto;
+      align-items: center;
+      gap: 16px;
+      margin: 25px 0;
+    }
+    .search {
+      width: 100%;
+      min-height: 46px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 7px; }
+    .filter {
+      padding: 10px 13px;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid var(--line);
+      border-radius: 30px;
+      font-size: .76rem;
+    }
+    .filter.active, .filter:hover { color: white; background: var(--wine); border-color: var(--wine); }
+    select {
+      min-height: 44px;
+      padding: 0 10px;
+      border: 1px solid var(--line);
+      background: white;
+    }
+    .products {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .product {
+      overflow: hidden;
+      background: white;
+      border: 1px solid var(--line);
+    }
+    .product img { height: 210px; }
+    .product-info { padding: 17px; }
+    .product-info small { color: var(--gold); font-size: .66rem; font-weight: 700; letter-spacing: .12em; }
+    .product-info h3 { margin: 8px 0; color: var(--wine); font: 1.35rem var(--serif); }
+    .product-info p { min-height: 42px; color: var(--muted); font-size: .79rem; line-height: 1.55; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { color: var(--wine); font-weight: 700; }
+    .add-button {
+      padding: 9px 11px;
+      color: white;
+      background: var(--wine);
+      border: 0;
+      border-radius: 2px;
+      font-size: .72rem;
+      font-weight: 700;
+    }
+    .add-button:hover { background: var(--wine-light); }
+    .note {
+      margin-top: 20px;
+      padding: 15px 18px;
+      color: #69573b;
+      background: #f7f0df;
+      font-size: .78rem;
+      line-height: 1.6;
+    }
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .step {
+      padding: 27px;
+      background: var(--cream);
+      border-top: 2px solid var(--gold);
+    }
+    .step span { color: var(--gold); font-weight: 700; letter-spacing: .1em; }
+    .step h3 { color: var(--wine); font: 1.35rem var(--serif); }
+    .step p { color: var(--muted); font-size: .86rem; line-height: 1.7; }
+    .bulk {
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 50px;
+      padding: 48px;
+      background: var(--cream);
+    }
+    .bulk form { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .bulk label { display: grid; gap: 7px; color: #554841; font-size: .75rem; font-weight: 700; }
+    .bulk input, .bulk textarea, .bulk select {
+      width: 100%;
+      min-height: 43px;
+      padding: 11px;
+      border: 1px solid #ddd2c1;
+      background: var(--paper);
+      font-weight: 400;
+    }
+    .bulk textarea { min-height: 88px; resize: vertical; }
+    .wide { grid-column: 1 / -1; }
+    .visit {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 50px;
+    }
+    .visit address { color: var(--muted); font-style: normal; line-height: 1.8; }
+    .visit img { min-height: 330px; }
+    footer { padding: 35px 20px; color: #f7ead9; background: var(--wine); }
+    .footer-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+    footer a { color: #f7ead9; }
+    .floating-whatsapp {
+      position: fixed;
+      z-index: 12;
+      right: 22px;
+      bottom: 22px;
+      width: 60px;
+      height: 60px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--green);
+      border: 0;
+      border-radius: 50%;
+      box-shadow: 0 8px 25px #0003;
+      font-size: 1.7rem;
+    }
+    .drawer-backdrop {
+      position: fixed;
+      z-index: 19;
+      inset: 0;
+      background: #17070dbb;
+    }
+    .drawer {
+      position: fixed;
+      z-index: 20;
+      top: 0;
+      right: 0;
+      width: min(430px, 100%);
+      height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      padding: 25px;
+      background: var(--paper);
+      box-shadow: -10px 0 40px #0002;
+      transform: translateX(105%);
+      transition: transform .25s;
+    }
+    .drawer.open { transform: translateX(0); }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; }
+    .drawer-head h2 { font-size: 2rem; }
+    .close-button { padding: 8px 12px; color: var(--wine); background: transparent; border: 1px solid var(--line); }
+    .cart-items { flex: 1; overflow: auto; }
+    .cart-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-row strong { color: var(--wine); }
+    .quantity { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+    .quantity button { width: 28px; height: 28px; color: var(--wine); background: white; border: 1px solid var(--line); }
+    .drawer-total { padding: 16px 0; border-top: 1px solid var(--line); }
+    .drawer-total p { display: flex; justify-content: space-between; color: var(--wine); font-weight: 700; }
+    [hidden] { display: none !important; }
+
+    @media (max-width: 850px) {
+      .nav-links {
+        position: absolute;
+        top: 76px;
+        left: 0;
+        right: 0;
+        display: none;
+        align-items: stretch;
+        padding: 20px;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+      .nav-links.open { display: grid; }
+      .menu-toggle { display: block; margin-left: auto; }
+      .nav { gap: 10px; }
+      .hero { grid-template-columns: 1fr; }
+      .hero-copy { padding: 70px 25px; }
+      .hero-art { min-height: 350px; }
+      .hero-seal { top: -40px; left: auto; right: 25px; }
+      .story, .visit { grid-template-columns: 1fr; gap: 25px; }
+      .photo-band { grid-template-columns: 1fr; }
+      .photo-band img { min-height: 270px; max-height: 360px; }
+      .products { grid-template-columns: repeat(2, 1fr); }
+      .toolbar { grid-template-columns: 1fr; }
+      .bulk { grid-template-columns: 1fr; padding: 28px; gap: 20px; }
+    }
+    @media (max-width: 520px) {
+      .wrap { width: min(100% - 28px, 1160px); }
+      .announcement { font-size: .68rem; }
+      .brand-name strong { font-size: 1rem; }
+      .brand-name small { font-size: .5rem; }
+      .hero h1 { font-size: 2.8rem; }
+      .section { padding-block: 65px; }
+      .products { gap: 10px; }
+      .product img { height: 145px; }
+      .product-info { padding: 12px; }
+      .product-info h3 { font-size: 1.1rem; }
+      .product-bottom { align-items: stretch; flex-direction: column; }
+      .steps { grid-template-columns: 1fr; }
+      .bulk { padding: 20px; }
+      .bulk form { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">A sweet moment, made in Nabha · Punjab</div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Bharat Sweets home">
+        <span class="brand-mark">भ</span>
+        <span class="brand-name"><strong>Bharat Sweets</strong><small>EST. NABHA · PUNJAB</small></span>
+      </a>
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="nav-links" aria-label="Main navigation">
+        <a href="#story">Our story</a>
+        <a href="#menu">Sample menu</a>
+        <a href="#order">How to order</a>
+        <a href="#visit">Visit us</a>
+        <button class="button cart-button" type="button" data-cart-open>My selection <span class="cart-count" id="cart-count">0</span></button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A little sweetness goes a long way</span>
+        <h1>Tradition, crafted into <em>every sweet moment.</em></h1>
+        <p>For the greetings, the goodbyes, and all the beautiful in-betweens. Find a little something to make today feel special.</p>
+        <div class="hero-actions">
+          <a class="button gold" href="#menu">Explore the menu ↗</a>
+          <button class="button outline" type="button" data-whatsapp>Order on WhatsApp ↗</button>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1769576918185-f4f57316d78a?auto=format&fit=crop&w=1400&q=85" alt="Illustrative Indian sweets topped with pistachio">
+        <span class="hero-caption">ILLUSTRATIVE PHOTOGRAPHY · NABHA, PUNJAB</span>
+        <span class="hero-seal">MADE<br>FOR<br>SHARING ✳</span>
+      </div>
+    </section>
+
+    <section class="section wrap story" id="story">
+      <div>
+        <span class="kicker">01 / A LITTLE ABOUT US</span>
+        <h2>Some moments deserve a <em>sweeter pause.</em></h2>
+      </div>
+      <div>
+        <p class="lead">A box passed across a table. A familiar taste that brings everyone a little closer.</p>
+        <p class="muted">At Bharat Sweets, Nabha, the joy is in sharing. Explore this sample collection, discover a favourite, or plan a thoughtful box for your next gathering.</p>
+        <a class="button" href="#menu">Browse the sample menu ↗</a>
+      </div>
+    </section>
+
+    <section class="photo-band">
+      <img src="https://images.unsplash.com/photo-1667185487460-b303881b2bb9?auto=format&fit=crop&w=1100&q=80" alt="Illustrative photograph of Indian sweets">
+      <div class="photo-copy">
+        <span class="kicker">02 / THE BHARAT SWEETS EXPERIENCE</span>
+        <h2>A familiar address for <em>life’s little rituals.</em></h2>
+        <p>From a quick treat on the way home to a table full of guests, sweets can turn an ordinary day into one worth remembering.</p>
+        <a class="button" href="#visit">Find us in Nabha ↗</a>
+      </div>
+    </section>
+
+    <section class="section wrap" id="menu">
+      <div class="section-head">
+        <span class="kicker">03 / A TASTE OF THE GOOD THINGS</span>
+        <h2>Something for <em>every craving.</em></h2>
+        <p>Browse the sample catalogue and add favourites to your selection. Prices and menu items are examples; confirm them with the shop before ordering.</p>
+      </div>
+      <div class="toolbar">
+        <input class="search" id="search" type="search" placeholder="Search the sample menu" aria-label="Search products">
+        <div class="filters" id="filters" aria-label="Filter products"></div>
+        <select id="sort" aria-label="Sort products">
+          <option value="featured">Featured</option>
+          <option value="name">Name A–Z</option>
+          <option value="low">Price: low to high</option>
+          <option value="high">Price: high to low</option>
+        </select>
+      </div>
+      <div class="products" id="products"></div>
+      <p class="note">Sample menu only. Product names, photos, prices and availability require confirmation from Bharat Sweets.</p>
+    </section>
+
+    <section class="section wrap" id="order">
+      <div class="section-head">
+        <span class="kicker">04 / FROM THE MENU TO A MESSAGE</span>
+        <h2>A sweeter little <em>way to order.</em></h2>
+        <p>Choose your favourites, build a selection, then send the shop a WhatsApp enquiry to confirm current details.</p>
+      </div>
+      <div class="steps">
+        <article class="step"><span>01 · DISCOVER</span><h3>Choose your favourites</h3><p>Browse the sample menu and add items to your selection.</p></article>
+        <article class="step"><span>02 · MAKE A SELECTION</span><h3>Build your basket</h3><p>Adjust quantities and see an illustrative subtotal.</p></article>
+        <article class="step"><span>03 · ASK THE SHOP</span><h3>Send an enquiry</h3><p>Your selection is formatted into a WhatsApp message for the shop.</p></article>
+      </div>
+      <p style="margin-top:24px"><button class="button" type="button" data-whatsapp>Ask the shop on WhatsApp ↗</button></p>
+    </section>
+
+    <section class="section" style="background:var(--cream)" id="bulk">
+      <div class="wrap bulk">
+        <div>
+          <span class="kicker">05 / WEDDINGS · FESTIVALS · BIG DAYS</span>
+          <h2>Planning a <em>sweet gathering?</em></h2>
+          <p class="muted">Share a few details and prepare a bulk-order enquiry for WhatsApp.</p>
+        </div>
+        <form id="bulk-form">
+          <label>Your name *
+            <input name="name" required minlength="2" autocomplete="name" placeholder="Your name">
+          </label>
+          <label>Mobile number *
+            <input name="mobile" required inputmode="tel" pattern="[0-9+ ()-]{8,18}" placeholder="Your contact number">
+          </label>
+          <label>Occasion
+            <select name="occasion">
+              <option>Wedding</option>
+              <option>Festival</option>
+              <option>Family gathering</option>
+              <option>Corporate gifting</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Event date
+            <input name="date" type="date">
+          </label>
+          <label class="wide">What are you planning? *
+            <textarea name="details" required minlength="8" placeholder="Tell us about the occasion, quantity or items."></textarea>
+          </label>
+          <button class="button wide" type="submit">Prepare my WhatsApp enquiry ↗</button>
+        </form>
+      </div>
+    </section>
+
+    <section class="section wrap visit" id="visit">
+      <div>
+        <span class="kicker">06 / YOUR TABLE IS WAITING</span>
+        <h2>Come say <em>hello.</em></h2>
+        <p class="muted">Find Bharat Sweets on Cinema Road, Batta Bagh Colony, Nabha.</p>
+        <address>Cinema Road, Batta Bagh Colony<br>Nabha, Punjab 147201<br>India</address>
+        <p style="display:flex;flex-wrap:wrap;gap:10px;margin-top:22px">
+          <a class="button" href="https://www.mappls.com/place-bharat+sweets-cinema+road-batta+bagh+colony-nabha-punjab-147201-UKWF40" target="_blank" rel="noopener noreferrer">Open directions ↗</a>
+          <button class="button outline" type="button" data-whatsapp>WhatsApp the shop ↗</button>
+        </p>
+      </div>
+      <img src="https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?auto=format&fit=crop&w=1100&q=80" alt="Illustrative Indian dessert for a celebration table">
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <a class="brand" href="#top"><span class="brand-mark">भ</span><span class="brand-name"><strong>Bharat Sweets</strong><small>EST. NABHA · PUNJAB</small></span></a>
+      <span>© <span id="year"></span> Bharat Sweets · Nabha, Punjab</span>
+      <a href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
+  <button class="floating-whatsapp" type="button" aria-label="Enquire on WhatsApp" data-whatsapp>✆</button>
+
+  <div class="drawer-backdrop" id="backdrop" hidden></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+    <div class="drawer-head">
+      <div><span class="kicker">YOUR LITTLE SELECTION</span><h2 id="drawer-title">The basket</h2></div>
+      <button class="close-button" type="button" data-cart-close aria-label="Close basket">Close ✕</button>
+    </div>
+    <p class="muted">Demo basket · prices shown are sample values only.</p>
+    <div class="cart-items" id="cart-items"></div>
+    <div class="drawer-total">
+      <p><span>Sample subtotal</span><span id="total">₹0</span></p>
+      <button class="button" type="button" id="checkout" style="width:100%">Enquire on WhatsApp ↗</button>
+    </div>
+  </aside>
+
+  <script>
+    "use strict";
+
+    const WHATSAPP_PHONE = "919814341768";
+    const productsData = [
+      { id: "kaju", name: "Kaju Katli", category: "Mithai", price: 550, weight: "500 g · demo size", description: "A delicate cashew sweet for sharing.", image: "https://images.unsplash.com/photo-1667185487460-b303881b2bb9?auto=format&fit=crop&w=800&q=80", featured: true },
+      { id: "ladoo", name: "Besan Ladoo", category: "Mithai", price: 360, weight: "500 g · demo size", description: "A golden round sweet for a little treat.", image: "https://images.unsplash.com/photo-1769576918185-f4f57316d78a?auto=format&fit=crop&w=800&q=80", featured: false },
+      { id: "gulab", name: "Gulab Jamun", category: "Mithai", price: 240, weight: "500 g · demo size", description: "A classic syrup-soaked dessert.", image: "https://images.unsplash.com/photo-1681476747916-8a8fc7e2001e?auto=format&fit=crop&w=800&q=80", featured: true },
+      { id: "namkeen", name: "Classic Namkeen Mix", category: "Namkeen", price: 180, weight: "400 g · demo size", description: "A savoury mix for the table.", image: "https://images.unsplash.com/photo-1772729996007-40bad08b3c40?auto=format&fit=crop&w=800&q=80", featured: true },
+      { id: "mathri", name: "Punjabi Mathri", category: "Snacks", price: 160, weight: "400 g · demo size", description: "A crisp snack to enjoy any time.", image: "https://images.unsplash.com/photo-1772729996007-40bad08b3c40?auto=format&fit=crop&w=800&q=80", featured: false },
+      { id: "milk-cake", name: "Milk Cake", category: "Mithai", price: 420, weight: "500 g · demo size", description: "A rich, layered sweet for celebrations.", image: "https://images.unsplash.com/photo-1667185487460-b303881b2bb9?auto=format&fit=crop&w=800&q=80", featured: false },
+      { id: "party-box", name: "Celebration Box", category: "Gifts", price: 799, weight: "500 g · demo size", description: "An example assortment for gifting.", image: "https://images.unsplash.com/photo-1769576918185-f4f57316d78a?auto=format&fit=crop&w=800&q=80", featured: false },
+      { id: "samosa", name: "Samosa Party Box", category: "Snacks", price: 320, weight: "6 pieces · demo size", description: "A small gathering pack, shown as a sample.", image: "https://images.unsplash.com/photo-1772729996007-40bad08b3c40?auto=format&fit=crop&w=800&q=80", featured: false }
+    ];
+
+    const cart = new Map();
+    let activeCategory = "All";
+
+    const money = value => new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      maximumFractionDigits: 0
+    }).format(value || 0);
+
+    function openWhatsApp(message) {
+      const url = "https://wa.me/" + WHATSAPP_PHONE + "?text=" + encodeURIComponent(message);
+      window.location.assign(url);
+    }
+
+    function renderFilters() {
+      const categories = ["All", ...new Set(productsData.map(item => item.category))];
+      document.getElementById("filters").innerHTML = categories.map(category =>
+        `<button type="button" class="filter ${category === activeCategory ? "active" : ""}" data-filter="${category}">${category}</button>`
+      ).join("");
+    }
+
+    function renderProducts() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const sort = document.getElementById("sort").value;
+      let visible = productsData.filter(item =>
+        (activeCategory === "All" || item.category === activeCategory) &&
+        (item.name + " " + item.category + " " + item.description).toLowerCase().includes(query)
+      );
+
+      if (sort === "name") visible.sort((a, b) => a.name.localeCompare(b.name));
+      if (sort === "low") visible.sort((a, b) => a.price - b.price);
+      if (sort === "high") visible.sort((a, b) => b.price - a.price);
+      if (sort === "featured") visible.sort((a, b) => Number(b.featured) - Number(a.featured));
+
+      document.getElementById("products").innerHTML = visible.length
+        ? visible.map(item => `
+          <article class="product">
+            <img src="${item.image}" alt="Illustrative photo for ${item.name}" loading="lazy">
+            <div class="product-info">
+              <small>${item.category.toUpperCase()} · SAMPLE MENU</small>
+              <h3>${item.name}</h3>
+              <p>${item.description}<br>${item.weight}</p>
+              <div class="product-bottom">
+                <span class="price">${money(item.price)}</span>
+                <button class="add-button" type="button" data-add="${item.id}">Add to basket</button>
+              </div>
+            </div>
+          </article>
+        `).join("")
+        : "<p class='muted'>No sample products match that search.</p>";
+    }
+
+    function renderCart() {
+      const items = [...cart.entries()];
+      const count = items.reduce((sum, [, quantity]) => sum + quantity, 0);
+      const total = items.reduce((sum, [id, quantity]) => {
+        const product = productsData.find(item => item.id === id);
+        return sum + product.price * quantity;
+      }, 0);
+
+      document.getElementById("cart-count").textContent = count;
+      document.getElementById("total").textContent = money(total);
+      document.getElementById("cart-items").innerHTML = items.length
+        ? items.map(([id, quantity]) => {
+          const product = productsData.find(item => item.id === id);
+          return `
+            <div class="cart-row">
+              <div><strong>${product.name}</strong><br><small>${money(product.price)} · ${product.weight}</small>
+                <div class="quantity">
+                  <button type="button" data-qty="-1" data-id="${id}" aria-label="Remove one ${product.name}">−</button>
+                  <span>${quantity}</span>
+                  <button type="button" data-qty="1" data-id="${id}" aria-label="Add one ${product.name}">+</button>
+                </div>
+              </div>
+              <strong>${money(product.price * quantity)}</strong>
+            </div>`;
+        }).join("")
+        : "<p class='muted'>Your basket is empty. Add something from the sample menu.</p>";
+    }
+
+    function setCartOpen(open) {
+      const drawer = document.getElementById("drawer");
+      drawer.classList.toggle("open", open);
+      drawer.setAttribute("aria-hidden", String(!open));
+      document.getElementById("backdrop").hidden = !open;
+      document.body.classList.toggle("menu-open", open);
+    }
+
+    function basketMessage() {
+      if (!cart.size) return "Hello Bharat Sweets, I would like to ask about your current menu and availability.";
+      const lines = [...cart.entries()].map(([id, quantity]) => {
+        const product = productsData.find(item => item.id === id);
+        return `• ${product.name} × ${quantity} — ${money(product.price * quantity)}`;
+      });
+      const total = [...cart.entries()].reduce((sum, [id, quantity]) =>
+        sum + productsData.find(item => item.id === id).price * quantity, 0
+      );
+      return "Hello Bharat Sweets, I would like to enquire about these sample catalogue items:\\n\\n" +
+        lines.join("\\n") + "\\n\\nIllustrative demo total: " + money(total) +
+        "\\nPlease confirm the current menu, prices, availability and order details. Thank you!";
+    }
+
+    document.getElementById("filters").addEventListener("click", event => {
+      const button = event.target.closest("[data-filter]");
+      if (!button) return;
+      activeCategory = button.dataset.filter;
+      renderFilters();
+      renderProducts();
+    });
+
+    document.getElementById("products").addEventListener("click", event => {
+      const button = event.target.closest("[data-add]");
+      if (!button) return;
+      const id = button.dataset.add;
+      cart.set(id, Math.min(99, (cart.get(id) || 0) + 1));
+      renderCart();
+      button.textContent = "Added ✓";
+      setTimeout(() => { if (button.isConnected) button.textContent = "Add to basket"; }, 1000);
+    });
+
+    document.getElementById("cart-items").addEventListener("click", event => {
+      const button = event.target.closest("[data-qty]");
+      if (!button) return;
+      const id = button.dataset.id;
+      const quantity = (cart.get(id) || 0) + Number(button.dataset.qty);
+      if (quantity < 1) cart.delete(id);
+      else cart.set(id, Math.min(99, quantity));
+      renderCart();
+    });
+
+    document.querySelectorAll("[data-whatsapp]").forEach(button => {
+      button.addEventListener("click", () => {
+        openWhatsApp("Hello Bharat Sweets, I would like to enquire about your menu in Nabha. Please share the current items, prices and availability.");
+      });
+    });
+
+    document.querySelectorAll("[data-cart-open]").forEach(button =>
+      button.addEventListener("click", () => setCartOpen(true))
+    );
+    document.querySelectorAll("[data-cart-close]").forEach(button =>
+      button.addEventListener("click", () => setCartOpen(false))
+    );
+    document.getElementById("backdrop").addEventListener("click", () => setCartOpen(false));
+    document.getElementById("checkout").addEventListener("click", () => openWhatsApp(basketMessage()));
+
+    document.getElementById("search").addEventListener("input", renderProducts);
+    document.getElementById("sort").addEventListener("change", renderProducts);
+
+    document.getElementById("bulk-form").addEventListener("submit", event => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const message = [
+        "Hello Bharat Sweets, I would like to make a bulk order enquiry.",
+        "",
+        "Name: " + data.get("name"),
+        "Mobile: " + data.get("mobile"),
+        "Occasion: " + data.get("occasion"),
+        "Event date: " + (data.get("date") || "Not specified"),
+        "Details: " + data.get("details")
+      ].join("\\n");
+      openWhatsApp(message);
+    });
+
+    document.getElementById("menu-toggle").addEventListener("click", event => {
+      const button = event.currentTarget;
+      const nav = document.getElementById("nav-links");
+      const open = nav.classList.toggle("open");
+      button.setAttribute("aria-expanded", String(open));
+      button.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+      button.textContent = open ? "×" : "☰";
+    });
+
+    document.querySelectorAll("#nav-links a").forEach(link => {
+      link.addEventListener("click", () => {
+        document.getElementById("nav-links").classList.remove("open");
+        document.getElementById("menu-toggle").setAttribute("aria-expanded", "false");
+        document.getElementById("menu-toggle").textContent = "☰";
+      });
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") setCartOpen(false);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderFilters();
+    renderProducts();
+    renderCart();
+  </script>
+</body>
+</html>
